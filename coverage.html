@@ -1,0 +1,3666 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>app: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/go-park-mail-ru/2024_1_Cyberkotletki/cmd/app/main.go (0.0%)</option>
+				
+				<option value="file1">github.com/go-park-mail-ru/2024_1_Cyberkotletki/cmd/app/parseParams.go (0.0%)</option>
+				
+				<option value="file2">github.com/go-park-mail-ru/2024_1_Cyberkotletki/docs/docs.go (0.0%)</option>
+				
+				<option value="file3">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/app/app.go (0.0%)</option>
+				
+				<option value="file4">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/content/film.go (100.0%)</option>
+				
+				<option value="file5">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/session/session.go (100.0%)</option>
+				
+				<option value="file6">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/user/user.go (100.0%)</option>
+				
+				<option value="file7">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/user/user.go (100.0%)</option>
+				
+				<option value="file8">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth/isAuth.go (100.0%)</option>
+				
+				<option value="file9">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth/login.go (100.0%)</option>
+				
+				<option value="file10">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth/logout.go (100.0%)</option>
+				
+				<option value="file11">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth/register.go (91.7%)</option>
+				
+				<option value="file12">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/collections/compilations.go (91.7%)</option>
+				
+				<option value="file13">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/collections/genres.go (100.0%)</option>
+				
+				<option value="file14">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/content/content.go (100.0%)</option>
+				
+				<option value="file15">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil/error.go (88.9%)</option>
+				
+				<option value="file16">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil/jsonResponse.go (0.0%)</option>
+				
+				<option value="file17">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/middlewares/cors.go (100.0%)</option>
+				
+				<option value="file18">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/router.go (0.0%)</option>
+				
+				<option value="file19">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/auth/router.go (0.0%)</option>
+				
+				<option value="file20">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/auth/routes/isAuth.go (100.0%)</option>
+				
+				<option value="file21">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/auth/routes/login.go (0.0%)</option>
+				
+				<option value="file22">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/auth/routes/logout.go (66.7%)</option>
+				
+				<option value="file23">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/auth/routes/register.go (61.5%)</option>
+				
+				<option value="file24">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/collections/router.go (0.0%)</option>
+				
+				<option value="file25">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/collections/routes/compilations.go (0.0%)</option>
+				
+				<option value="file26">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/collections/routes/genres.go (0.0%)</option>
+				
+				<option value="file27">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/content/router.go (0.0%)</option>
+				
+				<option value="file28">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/content/routes/content.go (0.0%)</option>
+				
+				<option value="file29">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/playground/router.go (0.0%)</option>
+				
+				<option value="file30">github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/playground/routes/ping.go (0.0%)</option>
+				
+				<option value="file31">github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions/exceptions.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "errors"
+        _ "github.com/go-park-mail-ru/2024_1_Cyberkotletki/docs"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/app"
+        "log"
+        "net/http"
+        "os"
+        "os/signal"
+)
+
+// @title API Киноскопа
+// @version 1.0
+func main() <span class="cov0" title="0">{
+        logger := log.New(os.Stdout, "server: ", log.LstdFlags)
+        params := ParseParams(logger)
+        logger.Printf("Параметры запуска сервера: %v \n", params)
+
+        done := make(chan bool, 1)
+        quit := make(chan os.Signal, 1)
+
+        signal.Notify(quit, os.Interrupt)
+
+        server := app.Init(logger, params)
+        go app.Shutdown(server, logger, quit, done, params)
+
+        logger.Println("Сервер запущен по адресу", params.Addr)
+        if err := app.Run(server, params); err != nil &amp;&amp; !errors.Is(err, http.ErrServerClosed) </span><span class="cov0" title="0">{
+                logger.Fatalf("Сервер перестал обрабатывать запросы по адресу %s: %v\n", params.Addr, err)
+        }</span>
+
+        <span class="cov0" title="0">&lt;-done
+        logger.Println("Сервер завершил свою работу")</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package main
+
+import (
+        "fmt"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/joho/godotenv"
+        "log"
+        "os"
+        "path/filepath"
+        "strconv"
+        "time"
+)
+
+func ParseParams(logger *log.Logger) config.InitParams <span class="cov0" title="0">{
+        if err := godotenv.Load(); err != nil </span><span class="cov0" title="0">{
+                logger.Fatal("Не удалось загрузить .env файл. Убедитесь, что он расположен в корне проекта")
+        }</span>
+        <span class="cov0" title="0">listenAddress := os.Getenv("LISTEN_ADDRESS")
+        listenPort := os.Getenv("LISTEN_PORT")
+        serverMode := os.Getenv("SERVER_MODE")
+        switch serverMode </span>{
+        case "PRODUCTION":<span class="cov0" title="0">
+                serverMode = "prod"</span>
+        case "TEST":<span class="cov0" title="0">
+                serverMode = "test"</span>
+        default:<span class="cov0" title="0">
+                serverMode = "dev"</span>
+        }
+        <span class="cov0" title="0">genSwagger := os.Getenv("GEN_SWAGGER") == "true"
+        staticFolder := os.Getenv("STATIC_DIR")
+        staticDefaultFolder, _ := os.Getwd()
+        if staticFolder == "" </span><span class="cov0" title="0">{
+                staticFolder = filepath.Join(staticDefaultFolder, "assets", "examples", "static")
+        }</span>
+        <span class="cov0" title="0">cors := os.Getenv("CORS")
+        sessionAliveTime, err := strconv.ParseInt(os.Getenv("SESSION_ALIVE_TIME"), 10, 64)
+        if err != nil </span><span class="cov0" title="0">{
+                logger.Fatal("Параметр SESSION_ALIVE_TIME должен быть валидным натуральным числом")
+        }</span>
+        <span class="cov0" title="0">cookiesSecure := os.Getenv("COOKIES_SECURE") == "true"
+        gracefulShutdownTime, err := strconv.ParseInt(os.Getenv("GRACEFUL_SHUTDOWN_TIME"), 10, 64)
+        if err != nil </span><span class="cov0" title="0">{
+                logger.Fatal("Параметр GRACEFUL_SHUTDOWN_TIME должен быть валидным натуральным числом")
+        }</span>
+        <span class="cov0" title="0">return config.InitParams{
+                Addr:                 fmt.Sprintf("%s:%s", listenAddress, listenPort),
+                Mode:                 config.ServerMode(serverMode),
+                GenSwagger:           genSwagger,
+                StaticFolder:         staticFolder,
+                CORS:                 cors,
+                SessionAliveTime:     time.Duration(sessionAliveTime) * time.Second,
+                CookiesSecure:        cookiesSecure,
+                GracefulShutdownTime: time.Duration(gracefulShutdownTime) * time.Second,
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">// Package docs Code generated by swaggo/swag. DO NOT EDIT
+package docs
+
+import "github.com/swaggo/swag"
+
+const docTemplate = `{
+    "schemes": {{ marshal .Schemes }},
+    "swagger": "2.0",
+    "info": {
+        "description": "{{escape .Description}}",
+        "title": "{{.Title}}",
+        "contact": {},
+        "version": "{{.Version}}"
+    },
+    "host": "{{.Host}}",
+    "basePath": "{{.BasePath}}",
+    "paths": {
+        "/auth/isAuth": {
+            "get": {
+                "description": "Проверяет, авторизован ли пользователь",
+                "tags": [
+                    "Auth"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "session=xxx",
+                        "description": "session",
+                        "name": "Cookie",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "403": {
+                        "description": "Не авторизован",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "description": "Авторизация пользователя. При успешной авторизации отправляет куки с сессией. Если пользователь уже авторизован, то прежний cookies с сессией перезаписывается",
+                "consumes": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Auth"
+                ],
+                "parameters": [
+                    {
+                        "description": "Данные для входа",
+                        "name": "loginData",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/auth.LoginData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "description": "Удаляет сессию",
+                "tags": [
+                    "Auth"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "session=xxx",
+                        "description": "session",
+                        "name": "Cookie",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/auth/register": {
+            "post": {
+                "description": "Регистрация пользователя. Сразу же возвращает сессию в cookies",
+                "consumes": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Auth"
+                ],
+                "parameters": [
+                    {
+                        "description": "Данные для регистрации",
+                        "name": "registerData",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/auth.RegisterData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/collections/compilation/genre/{genre}": {
+            "get": {
+                "description": "Возвращает актуальные подборки фильмов по указанному жанру. Если передать cookies с сессией, то подборка будет персонализированной",
+                "consumes": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Collections"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "session=xxx",
+                        "description": "session",
+                        "name": "Cookie",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Название жанра",
+                        "name": "genre",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список с id фильмов указанного жанра",
+                        "schema": {
+                            "$ref": "#/definitions/collections.CompilationData"
+                        }
+                    },
+                    "400": {
+                        "description": "Требуется указать жанр",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Такой жанр не найден",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/collections/genres": {
+            "get": {
+                "description": "Возвращает список всех доступных жанров фильмов и сериалов",
+                "tags": [
+                    "Collections"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список с id фильмов указанного жанра",
+                        "schema": {
+                            "$ref": "#/definitions/collections.GenresData"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/content/contentPreview": {
+            "get": {
+                "description": "Возвращает краткую информацию о фильме или сериале",
+                "tags": [
+                    "Content"
+                ],
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID искомого контента. Контентом может быть как фильм, так и сериал",
+                        "name": "id",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список с id фильмов указанного жанра",
+                        "schema": {
+                            "$ref": "#/definitions/content.PreviewInfoData"
+                        }
+                    },
+                    "400": {
+                        "description": "Требуется указать валидный id контента",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Контент с таким id не найден",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/playground/ping": {
+            "get": {
+                "description": "Проверка соединения через классический ping pong",
+                "tags": [
+                    "Playground"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pong",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "auth.LoginData": {
+            "type": "object",
+            "properties": {
+                "login": {
+                    "type": "string",
+                    "format": "string",
+                    "example": "email@email.com"
+                },
+                "password": {
+                    "type": "string",
+                    "format": "string",
+                    "example": "SecretPassword1!"
+                }
+            }
+        },
+        "auth.RegisterData": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "format": "string",
+                    "example": "email@email.com"
+                },
+                "password": {
+                    "type": "string",
+                    "format": "string",
+                    "example": "SecretPassword1!"
+                }
+            }
+        },
+        "collections.CompilationData": {
+            "type": "object",
+            "properties": {
+                "genre": {
+                    "type": "string",
+                    "example": "action"
+                },
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "example": [
+                        1,
+                        2,
+                        3
+                    ]
+                }
+            }
+        },
+        "collections.GenresData": {
+            "type": "object",
+            "properties": {
+                "genres": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "example": [
+                        "action",
+                        "drama",
+                        "comedian"
+                    ]
+                }
+            }
+        },
+        "content.PreviewInfoData": {
+            "type": "object",
+            "properties": {
+                "actors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "example": [
+                        "Том Хэнкс",
+                        "Сергей Бодров"
+                    ]
+                },
+                "country": {
+                    "type": "string",
+                    "example": "Россия"
+                },
+                "director": {
+                    "type": "string",
+                    "example": "Тарантино"
+                },
+                "duration": {
+                    "type": "integer",
+                    "example": 134
+                },
+                "genre": {
+                    "type": "string",
+                    "example": "Боевик"
+                },
+                "original_title": {
+                    "type": "string",
+                    "example": "Batman"
+                },
+                "poster": {
+                    "type": "string",
+                    "example": "/static/poster.jpg"
+                },
+                "rating": {
+                    "type": "number",
+                    "example": 9.1
+                },
+                "release_year": {
+                    "type": "integer",
+                    "example": 2020
+                },
+                "title": {
+                    "type": "string",
+                    "example": "Бэтмен"
+                }
+            }
+        },
+        "httputil.HTTPError": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "example": 400
+                },
+                "message": {
+                    "type": "string",
+                    "example": "status bad request"
+                }
+            }
+        }
+    }
+}`
+
+// SwaggerInfo holds exported Swagger Info so clients can modify it
+var SwaggerInfo = &amp;swag.Spec{
+        Version:          "1.0",
+        Host:             "",
+        BasePath:         "",
+        Schemes:          []string{},
+        Title:            "API Киноскопа",
+        Description:      "",
+        InfoInstanceName: "swagger",
+        SwaggerTemplate:  docTemplate,
+        LeftDelim:        "{{",
+        RightDelim:       "}}",
+}
+
+func init() <span class="cov0" title="0">{
+        swag.Register(SwaggerInfo.InstanceName(), SwaggerInfo)
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package app
+
+import (
+        "context"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/content"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/user"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest"
+        "github.com/gorilla/mux"
+        "log"
+        "net/http"
+        "os"
+        "os/exec"
+        "time"
+)
+
+func Init(logger *log.Logger, params config.InitParams) *http.Server <span class="cov0" title="0">{
+
+        // REST API
+        router := mux.NewRouter()
+        rest.RegisterRoutes(router, params)
+
+        // Swagger
+        if params.GenSwagger </span><span class="cov0" title="0">{
+                cmd := exec.Command("swag", "init", "--dir", "cmd/app,internal/transport/rest", "--parseDependency")
+                if out, err := cmd.Output(); err != nil </span><span class="cov0" title="0">{
+                        logger.Fatalf("Не удалось сгенерировать документацию сваггер по причине: %s", out)
+                }</span> else<span class="cov0" title="0"> {
+                        logger.Printf("Логи swagger кодогена:\n%s", out)
+                }</span>
+        }
+
+        // DB
+        <span class="cov0" title="0">user.UsersDatabase.InitDB()
+        content.FilmsDatabase.InitDB()
+
+        return &amp;http.Server{
+                Addr:         params.Addr,
+                Handler:      router,
+                ErrorLog:     logger,
+                ReadTimeout:  5 * time.Second,
+                WriteTimeout: 10 * time.Second,
+                IdleTimeout:  15 * time.Second,
+        }</span>
+}
+
+func Run(server *http.Server, params config.InitParams) error <span class="cov0" title="0">{
+        if params.Mode == config.DevMode </span><span class="cov0" title="0">{
+                return server.ListenAndServe()
+        }</span> else<span class="cov0" title="0"> {
+                // для secure-соединения лучше использовать nginx
+                // return server.ListenAndServeTLS()
+                return nil
+        }</span>
+}
+
+func Shutdown(server *http.Server, logger *log.Logger, quit &lt;-chan os.Signal, done chan&lt;- bool, params config.InitParams) <span class="cov0" title="0">{
+        &lt;-quit
+        logger.Println("Завершение работы сервера...")
+
+        ctx, cancel := context.WithTimeout(context.Background(), params.GracefulShutdownTime)
+        defer cancel()
+
+        server.SetKeepAlivesEnabled(false)
+        if err := server.Shutdown(ctx); err != nil </span><span class="cov0" title="0">{
+                logger.Fatalf("Не удалось завершить работу http-сервера: %v\n", err)
+        }</span>
+        <span class="cov0" title="0">close(done)</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package content
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/audience"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/award"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/boxoffice"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/content"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/country"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/genre"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/person"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "sync"
+        "sync/atomic"
+        "time"
+)
+
+type FilmsDB struct {
+        DB          map[int]content.Film
+        dbMutex     sync.RWMutex
+        filmsLastId atomic.Int64
+}
+
+var FilmsDatabase = &amp;FilmsDB{
+        DB: make(map[int]content.Film),
+}
+
+// InitDB Инициализирует небольшую таблицу фильмов
+func (f *FilmsDB) InitDB() <span class="cov8" title="1">{
+        f.dbMutex.Lock()
+        defer f.dbMutex.Unlock()
+
+        f.DB = make(map[int]content.Film)
+
+        // Заполнение базы данных DB
+        f.filmsLastId.Add(30)
+        f.DB[1] = content.Film{
+                Content: content.Content{
+                        Id:            1,
+                        Title:         "1+1",
+                        OriginalTitle: "Intouchables",
+                        Country: []country.Country{
+                                {
+                                        Id:   2,
+                                        Name: "Франция",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        1,
+                                        FirstName: "Оливье",
+                                        LastName:  "Накаш",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2011, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2011, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.8,
+                        Actors: []person.Person{
+                                {
+                                        Id:        2,
+                                        FirstName: "Франсуа",
+                                        LastName:  "Клюзе",
+                                },
+                                {
+                                        Id:        3,
+                                        FirstName: "Омар",
+                                        LastName:  "Си",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/6712baa5-53be-44a0-a700-6f1042c7fc97.jpg",
+                        Playback:    "",
+                },
+                Duration: 112,
+        }
+        f.DB[2] = content.Film{
+                Content: content.Content{
+                        Id:            2,
+                        Title:         "Волк с Уолл-стрит",
+                        OriginalTitle: "The Wolf from Wall Street",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        4,
+                                        FirstName: "Мартин",
+                                        LastName:  "Скорсезе",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2013, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2013, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.0,
+                        Actors: []person.Person{
+                                {
+                                        Id:        5,
+                                        FirstName: "Леонардо",
+                                        LastName:  "ДиКаприо",
+                                },
+                                {
+                                        Id:        6,
+                                        FirstName: "Джона",
+                                        LastName:  "Хилл",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/be085ecb-331c-444a-a693-a9a4f6aa3241.jpg",
+                        Playback:    "",
+                },
+                Duration: 180,
+        }
+        f.DB[3] = content.Film{
+                Content: content.Content{
+                        Id:            3,
+                        Title:         "Брат",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   3,
+                                        Name: "Россия",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        7,
+                                        FirstName: "Алексей",
+                                        LastName:  "Балабанов",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1997, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1997, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.0,
+                        Actors: []person.Person{
+                                {
+                                        Id:        8,
+                                        FirstName: "Сергей",
+                                        LastName:  "Бордов",
+                                },
+                                {
+                                        Id:        9,
+                                        FirstName: "Виктор",
+                                        LastName:  "Сухоруков",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/8d061467-a6f5-4198-80e9-02cd31157a00.jpg",
+                        Playback:    "",
+                },
+                Duration: 100,
+        }
+        f.DB[4] = content.Film{
+                Content: content.Content{
+                        Id:            4,
+                        Title:         "Побег из Шоушенка",
+                        OriginalTitle: "The Shawshank Redemption",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        10,
+                                        FirstName: "Фрэнк",
+                                        LastName:  "Дарабонт",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1994, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1994, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           9.1,
+                        Actors: []person.Person{
+                                {
+                                        Id:        11,
+                                        FirstName: "Тим",
+                                        LastName:  "Роббинс",
+                                },
+                                {
+                                        Id:        12,
+                                        FirstName: "Морган",
+                                        LastName:  "Фриман",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/4d685b8f-3762-41b1-af4a-3776f9a11057.jpg",
+                        Playback:    "",
+                },
+                Duration: 142,
+        }
+        f.DB[5] = content.Film{
+                Content: content.Content{
+                        Id:            5,
+                        Title:         "Зеленая миля",
+                        OriginalTitle: "The Green Mile",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        10,
+                                        FirstName: "Френк",
+                                        LastName:  "Дарабонт",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1999, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1999, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           9.1,
+                        Actors: []person.Person{
+                                {
+                                        Id:        13,
+                                        FirstName: "Том Хэнкс",
+                                        LastName:  "Бодров",
+                                },
+                                {
+                                        Id:        14,
+                                        FirstName: "Дэвид",
+                                        LastName:  "Морс",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/69480722-3e05-4519-bb04-111ecfd5ef8c.jpg",
+                        Playback:    "",
+                },
+                Duration: 189,
+        }
+        f.DB[6] = content.Film{
+                Content: content.Content{
+                        Id:            6,
+                        Title:         "Форрест Гамп",
+                        OriginalTitle: "Forrest Gump",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        15,
+                                        FirstName: "Роберт",
+                                        LastName:  "Земекис",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1994, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1994, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.9,
+                        Actors: []person.Person{
+                                {
+                                        Id:        13,
+                                        FirstName: "Том",
+                                        LastName:  "Хэнкс",
+                                },
+                                {
+                                        Id:        16,
+                                        FirstName: "Робин",
+                                        LastName:  "Райт",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/c3bf8150-b240-4b2b-aa7d-e1963e90c558.jpg",
+                        Playback:    "",
+                },
+                Duration: 142,
+        }
+        f.DB[7] = content.Film{
+                Content: content.Content{
+                        Id:            7,
+                        Title:         "Достучаться до небес",
+                        OriginalTitle: "Knockin' on Haven's Door",
+                        Country: []country.Country{
+                                {
+                                        Id:   4,
+                                        Name: "Германия",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        17,
+                                        FirstName: "Томас",
+                                        LastName:  "Ян",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1997, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1997, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.6,
+                        Actors: []person.Person{
+                                {
+                                        Id:        18,
+                                        FirstName: "Тиль",
+                                        LastName:  "Швайгер",
+                                },
+                                {
+                                        Id:        19,
+                                        FirstName: "Ян",
+                                        LastName:  "Йозеф Лиферс",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/423a8b50-0239-4e59-919f-9045046c0809.jpg",
+                        Playback:    "",
+                },
+                Duration: 87,
+        }
+        f.DB[8] = content.Film{
+                Content: content.Content{
+                        Id:            8,
+                        Title:         "Дьявол носит Prada",
+                        OriginalTitle: "The Devil Wears Prada",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        20,
+                                        FirstName: "Дэвид",
+                                        LastName:  "Фрэнкел",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2006, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2006, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.7,
+                        Actors: []person.Person{
+                                {
+                                        Id:        21,
+                                        FirstName: "Мэрил",
+                                        LastName:  "Стрип",
+                                },
+                                {
+                                        Id:        22,
+                                        FirstName: "Энн",
+                                        LastName:  "Хэтэуэй",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/d104ced8-fd3d-4a52-b7b9-11220e38ac3e.jpg",
+                        Playback:    "",
+                },
+                Duration: 109,
+        }
+        f.DB[9] = content.Film{
+                Content: content.Content{
+                        Id:            9,
+                        Title:         "Паразиты",
+                        OriginalTitle: "Gisaengchung",
+                        Country: []country.Country{
+                                {
+                                        Id:   5,
+                                        Name: "Корея Южная",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        22,
+                                        FirstName: "Пон",
+                                        LastName:  "Джун-хо",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2019, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2019, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.0,
+                        Actors: []person.Person{
+                                {
+                                        Id:        23,
+                                        FirstName: "Сон",
+                                        LastName:  "Кан-хо",
+                                },
+                                {
+                                        Id:        24,
+                                        FirstName: "Ли",
+                                        LastName:  "Сон-гюн",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/2c3258b0-7d6c-4256-8e76-5cf8a381dc1d.jpg",
+                        Playback:    "",
+                },
+                Duration: 131,
+        }
+        f.DB[10] = content.Film{
+                Content: content.Content{
+                        Id:            10,
+                        Title:         "Однажды в... Голливуде",
+                        OriginalTitle: "Once Upon a Time in... Hollywood",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   1,
+                                        Name: "драма",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        25,
+                                        FirstName: "Квентин",
+                                        LastName:  "Тарантино",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2019, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2019, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.7,
+                        Actors: []person.Person{
+                                {
+                                        Id:        5,
+                                        FirstName: "Леонардо",
+                                        LastName:  "ДиКаприо",
+                                },
+                                {
+                                        Id:        26,
+                                        FirstName: "Брэд",
+                                        LastName:  "Питт",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/22151415-7f1b-4d35-909c-454d0274c975.jpg",
+                        Playback:    "",
+                },
+                Duration: 161,
+        }
+        f.DB[11] = content.Film{
+                Content: content.Content{
+                        Id:            11,
+                        Title:         "Леон",
+                        OriginalTitle: "Leon",
+                        Country: []country.Country{
+                                {
+                                        Id:   2,
+                                        Name: "Франция",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        27,
+                                        FirstName: "Люк",
+                                        LastName:  "Бессон",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1994, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1994, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.7,
+                        Actors: []person.Person{
+                                {
+                                        Id:        28,
+                                        FirstName: "Жан",
+                                        LastName:  "Рено",
+                                },
+                                {
+                                        Id:        29,
+                                        FirstName: "Натали",
+                                        LastName:  "Портман",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/13fc2c3d-bbfd-4334-b69c-1fc2c5de9d4d.jpg",
+                        Playback:    "",
+                },
+                Duration: 133,
+        }
+        f.DB[12] = content.Film{
+                Content: content.Content{
+                        Id:            12,
+                        Title:         "Карты, деньги, два ствола",
+                        OriginalTitle: "Lock, Stock and Two Smocking Bar",
+                        Country: []country.Country{
+                                {
+                                        Id:   6,
+                                        Name: "Великобритания",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        30,
+                                        FirstName: "Гай",
+                                        LastName:  "Ричи",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1998, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1998, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.6,
+                        Actors: []person.Person{
+                                {
+                                        Id:        31,
+                                        FirstName: "Джейсон",
+                                        LastName:  "Флеминг",
+                                },
+                                {
+                                        Id:        32,
+                                        FirstName: "Декстер",
+                                        LastName:  "Флетчер",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/3ad819ce-71d1-47bf-993f-505a78ecb5cf.jpg",
+                        Playback:    "",
+                },
+                Duration: 107,
+        }
+        f.DB[13] = content.Film{
+                Content: content.Content{
+                        Id:            13,
+                        Title:         "Брат 2",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   3,
+                                        Name: "Россия",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        7,
+                                        FirstName: "Алексей",
+                                        LastName:  "Балабанов",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2000, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2000, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.2,
+                        Actors: []person.Person{
+                                {
+                                        Id:        8,
+                                        FirstName: "Сергей",
+                                        LastName:  "Бордов",
+                                },
+                                {
+                                        Id:        9,
+                                        FirstName: "Виктор",
+                                        LastName:  "Сухоруков",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/fb91434e-7ff9-4930-87ed-01ecd502eeb7.jpg",
+                        Playback:    "",
+                },
+                Duration: 127,
+        }
+        f.DB[14] = content.Film{
+                Content: content.Content{
+                        Id:            14,
+                        Title:         "Шерлок Холмс",
+                        OriginalTitle: "Sherlock Holmes",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        30,
+                                        FirstName: "Гай",
+                                        LastName:  "Ричи",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2009, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2009, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.1,
+                        Actors: []person.Person{
+                                {
+                                        Id:        32,
+                                        FirstName: "Роберт",
+                                        LastName:  "Дауни",
+                                },
+                                {
+                                        Id:        33,
+                                        FirstName: "Джуд",
+                                        LastName:  "Лоу",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/d6182066-4c04-46b4-97b4-fbb43e8a3915.jpg",
+                        Playback:    "",
+                },
+                Duration: 128,
+        }
+        f.DB[15] = content.Film{
+                Content: content.Content{
+                        Id:            15,
+                        Title:         "Законопослушный гражданин",
+                        OriginalTitle: "Law Abiding Citizen",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        34,
+                                        FirstName: "Ф. Гэри",
+                                        LastName:  "Грей",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2009, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2009, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.0,
+                        Actors: []person.Person{
+                                {
+                                        Id:        35,
+                                        FirstName: "Джейми",
+                                        LastName:  "Фокс",
+                                },
+                                {
+                                        Id:        36,
+                                        FirstName: "Джерард",
+                                        LastName:  "Батлер",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/b969d3f8-bc34-4624-bd70-5a89014fe832.jpg",
+                        Playback:    "",
+                },
+                Duration: 108,
+        }
+        f.DB[16] = content.Film{
+                Content: content.Content{
+                        Id:            16,
+                        Title:         "Бесславные Ублюдки",
+                        OriginalTitle: "Inglorious Bastards",
+                        Country: []country.Country{
+                                {
+                                        Id:   4,
+                                        Name: "Германия",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        25,
+                                        FirstName: "Квентин",
+                                        LastName:  "Тарантино",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2009, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2009, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.0,
+                        Actors: []person.Person{
+                                {
+                                        Id:        26,
+                                        FirstName: "Брэд",
+                                        LastName:  "Питт",
+                                },
+                                {
+                                        Id:        37,
+                                        FirstName: "Кристофер",
+                                        LastName:  "Вальц",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/be649b3e-2610-40a6-b717-8591fe5e8911.jpg",
+                        Playback:    "",
+                },
+                Duration: 153,
+        }
+        f.DB[17] = content.Film{
+                Content: content.Content{
+                        Id:            17,
+                        Title:         "Такси",
+                        OriginalTitle: "Taxi",
+                        Country: []country.Country{
+                                {
+                                        Id:   2,
+                                        Name: "Франция",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        38,
+                                        FirstName: "Жерар",
+                                        LastName:  "Пирес",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1998, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1998, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.0,
+                        Actors: []person.Person{
+                                {
+                                        Id:        39,
+                                        FirstName: "Сами",
+                                        LastName:  "Насери",
+                                },
+                                {
+                                        Id:        40,
+                                        FirstName: "Фредерик",
+                                        LastName:  "Дифенталь",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/97816692-ab94-4554-9b86-b928e56a4163.jpg",
+                        Playback:    "",
+                },
+                Duration: 189,
+        }
+        f.DB[18] = content.Film{
+                Content: content.Content{
+                        Id:            18,
+                        Title:         "Бэтмен: Начало",
+                        OriginalTitle: "Batman Begins",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        41,
+                                        FirstName: "Кристофер",
+                                        LastName:  "Нолан",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2005, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2005, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.9,
+                        Actors: []person.Person{
+                                {
+                                        Id:        42,
+                                        FirstName: "Кристиан",
+                                        LastName:  "Бэйл",
+                                },
+                                {
+                                        Id:        43,
+                                        FirstName: "Кэти",
+                                        LastName:  "Холмс",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/ec6d73d4-93b7-4ef4-8a5f-c0655e948f1d.jpg",
+                        Playback:    "",
+                },
+                Duration: 140,
+        }
+        f.DB[19] = content.Film{
+                Content: content.Content{
+                        Id:            19,
+                        Title:         "Переводчик",
+                        OriginalTitle: "The Covenant",
+                        Country: []country.Country{
+                                {
+                                        Id:   6,
+                                        Name: "Великобритания",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        30,
+                                        FirstName: "Гай",
+                                        LastName:  "Ричи",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2022, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2022, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.9,
+                        Actors: []person.Person{
+                                {
+                                        Id:        44,
+                                        FirstName: "Джейк",
+                                        LastName:  "Джилленхол",
+                                },
+                                {
+                                        Id:        45,
+                                        FirstName: "Дар",
+                                        LastName:  "Салим",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/738942dd-2e36-4c3a-970a-fc351368acd3.jpg",
+                        Playback:    "",
+                },
+                Duration: 123,
+        }
+        f.DB[20] = content.Film{
+                Content: content.Content{
+                        Id:            20,
+                        Title:         "Безумный Макс: Дорога ярости",
+                        OriginalTitle: "Mad Max: Fury Road",
+                        Country: []country.Country{
+                                {
+                                        Id:   6,
+                                        Name: "Австралия",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   2,
+                                        Name: "боевик",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        46,
+                                        FirstName: "Джордж",
+                                        LastName:  "Миллер",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2015, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2015, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.8,
+                        Actors: []person.Person{
+                                {
+                                        Id:        47,
+                                        FirstName: "Том",
+                                        LastName:  "Харди",
+                                },
+                                {
+                                        Id:        48,
+                                        FirstName: "Шарлиз",
+                                        LastName:  "Терон",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/9bddc2a2-c1f8-4156-aa45-482ce4a2ca11.jpg",
+                        Playback:    "",
+                },
+                Duration: 120,
+        }
+        f.DB[21] = content.Film{
+                Content: content.Content{
+                        Id:            21,
+                        Title:         "Один дома",
+                        OriginalTitle: "Home Alone",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        49,
+                                        FirstName: "Крис",
+                                        LastName:  "Коламбус",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1990, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1990, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.3,
+                        Actors: []person.Person{
+                                {
+                                        Id:        50,
+                                        FirstName: "Маколей",
+                                        LastName:  "Калкин",
+                                },
+                                {
+                                        Id:        51,
+                                        FirstName: "Джо",
+                                        LastName:  "Пеши",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/694860f4-e0fa-464b-928a-35857864ff7f.jpg",
+                        Playback:    "",
+                },
+                Duration: 103,
+        }
+        f.DB[22] = content.Film{
+                Content: content.Content{
+                        Id:            22,
+                        Title:         "Иван Васильевич меняет профессию",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   8,
+                                        Name: "СССР",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        52,
+                                        FirstName: "Леонид",
+                                        LastName:  "Гайдай",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1973, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1973, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.8,
+                        Actors: []person.Person{
+                                {
+                                        Id:        53,
+                                        FirstName: "Александр",
+                                        LastName:  "Демьяненко",
+                                },
+                                {
+                                        Id:        54,
+                                        FirstName: "Юрий",
+                                        LastName:  "Яковлев",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/f92f275b-b53f-4d97-9171-ce49cbb9e077.jpg",
+                        Playback:    "",
+                },
+                Duration: 88,
+        }
+        f.DB[23] = content.Film{
+                Content: content.Content{
+                        Id:            23,
+                        Title:         "Операция  «Ы» и другие приклюяения Шурика",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   7,
+                                        Name: "СССР",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        52,
+                                        FirstName: "Леонид",
+                                        LastName:  "Гайдай",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1965, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1965, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.7,
+                        Actors: []person.Person{
+                                {
+                                        Id:        53,
+                                        FirstName: "Александр",
+                                        LastName:  "Демьяненко",
+                                },
+                                {
+                                        Id:        56,
+                                        FirstName: "Наталья",
+                                        LastName:  "Селезнёва",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/4b1d2c78-5a85-4045-989b-e1c1c283c2e5.jpg",
+                        Playback:    "",
+                },
+                Duration: 95,
+        }
+        f.DB[24] = content.Film{
+                Content: content.Content{
+                        Id:            24,
+                        Title:         "Холоп",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   3,
+                                        Name: "Россия",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        57,
+                                        FirstName: "Клим",
+                                        LastName:  "Шипенко",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2019, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2019, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.1,
+                        Actors: []person.Person{
+                                {
+                                        Id:        58,
+                                        FirstName: "Милош",
+                                        LastName:  "Бикович",
+                                },
+                                {
+                                        Id:        59,
+                                        FirstName: "Александра",
+                                        LastName:  "Бортич",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/24d80d45-f3db-46d2-abc3-da115d979a5e.jpg",
+                        Playback:    "",
+                },
+                Duration: 109,
+        }
+        f.DB[25] = content.Film{
+                Content: content.Content{
+                        Id:            25,
+                        Title:         "Джентельмены удачи",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   7,
+                                        Name: "СССР",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        60,
+                                        FirstName: "Александр",
+                                        LastName:  "Серый",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1971, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1971, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.5,
+                        Actors: []person.Person{
+                                {
+                                        Id:        61,
+                                        FirstName: "Евгений",
+                                        LastName:  "Леонов",
+                                },
+                                {
+                                        Id:        62,
+                                        FirstName: "Георгий",
+                                        LastName:  "Вицин",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/de2cd29e-a7c6-401d-aeb5-1bc51ebac02f.jpg",
+                        Playback:    "",
+                },
+                Duration: 84,
+        }
+        f.DB[26] = content.Film{
+                Content: content.Content{
+                        Id:            26,
+                        Title:         "Бриллиантовая рука",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   7,
+                                        Name: "СССР",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        52,
+                                        FirstName: "Леонид",
+                                        LastName:  "Гайдай",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1968, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1968, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.5,
+                        Actors: []person.Person{
+                                {
+                                        Id:        63,
+                                        FirstName: "Юрий",
+                                        LastName:  "Никулин",
+                                },
+                                {
+                                        Id:        64,
+                                        FirstName: "Андрей",
+                                        LastName:  "Миронов",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/e9137c38-42f7-4f10-a59a-40175b8ad909.jpg",
+                        Playback:    "",
+                },
+                Duration: 94,
+        }
+        f.DB[27] = content.Film{
+                Content: content.Content{
+                        Id:            27,
+                        Title:         "Кавказская пленница, или Новые приключения Шурика",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   7,
+                                        Name: "СССР",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        52,
+                                        FirstName: "Леонид",
+                                        LastName:  "Гайдай",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1966, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1966, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.5,
+                        Actors: []person.Person{
+                                {
+                                        Id:        53,
+                                        FirstName: "Александр",
+                                        LastName:  "Демьяненко",
+                                },
+                                {
+                                        Id:        65,
+                                        FirstName: "Наталья",
+                                        LastName:  "Варлей",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/d8f4a209-e92e-4536-9464-b8f33bcee617.jpg",
+                        Playback:    "",
+                },
+                Duration: 82,
+        }
+        f.DB[28] = content.Film{
+                Content: content.Content{
+                        Id:            28,
+                        Title:         "Один дома 2: Затерянный в Нью-Йорке",
+                        OriginalTitle: "Home Alone 2: Lost in New York",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        49,
+                                        FirstName: "Крис",
+                                        LastName:  "Коламбус",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(1992, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(1992, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           8.0,
+                        Actors: []person.Person{
+                                {
+                                        Id:        50,
+                                        FirstName: "Маколей",
+                                        LastName:  "Калкин",
+                                },
+                                {
+                                        Id:        51,
+                                        FirstName: "Джо",
+                                        LastName:  "Пеши",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/0db9ad6e-a213-4fa9-bf2e-a4ea1185963d.jpg",
+                        Playback:    "",
+                },
+                Duration: 119,
+        }
+        f.DB[29] = content.Film{
+                Content: content.Content{
+                        Id:            29,
+                        Title:         "Круэлла",
+                        OriginalTitle: "Cruella",
+                        Country: []country.Country{
+                                {
+                                        Id:   1,
+                                        Name: "США",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        66,
+                                        FirstName: "Крэйг",
+                                        LastName:  "Гиллеспи",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2021, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2021, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.6,
+                        Actors: []person.Person{
+                                {
+                                        Id:        67,
+                                        FirstName: "Эмма",
+                                        LastName:  "Стоун",
+                                },
+                                {
+                                        Id:        68,
+                                        FirstName: "Эммма",
+                                        LastName:  "Томпсон",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/ba9e666c-e9f0-45d7-90e5-4cc96e20626b.jpg",
+                        Playback:    "",
+                },
+                Duration: 134,
+        }
+        f.DB[30] = content.Film{
+                Content: content.Content{
+                        Id:            30,
+                        Title:         "Батя",
+                        OriginalTitle: "",
+                        Country: []country.Country{
+                                {
+                                        Id:   3,
+                                        Name: "Россия",
+                                },
+                        },
+                        Genres: []genre.Genre{
+                                {
+                                        Id:   3,
+                                        Name: "комедия",
+                                },
+                        },
+                        Directors: []person.Person{
+                                {
+                                        Id:        68,
+                                        FirstName: "Дмитрий",
+                                        LastName:  "Ефимович",
+                                },
+                        },
+                        Writers:          []person.Person{},
+                        Producers:        []person.Person{},
+                        Cinematographers: []person.Person{},
+                        Slogan:           "",
+                        Composers:        []person.Person{},
+                        Artists:          []person.Person{},
+                        Editors:          []person.Person{},
+                        Budget:           0,
+                        Marketing:        0,
+                        BoxOffices:       []boxoffice.BoxOffice{},
+                        Audiences:        []audience.Audience{},
+                        Premiere:         time.Date(2020, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        Release:          time.Date(2020, time.January, 0, 0, 0, 0, 0, time.UTC),
+                        AgeRestriction:   0,
+                        Rating:           7.7,
+                        Actors: []person.Person{
+                                {
+                                        Id:        69,
+                                        FirstName: "Владимир",
+                                        LastName:  "Вдовиченков",
+                                },
+                                {
+                                        Id:        70,
+                                        FirstName: "Андрей",
+                                        LastName:  "Андреев",
+                                },
+                        },
+                        Dubbing:     []person.Person{},
+                        Awards:      []award.Award{},
+                        Description: "",
+                        Poster:      "/posters/cdcdaad3-ca72-4fee-971a-bf9d7866d0d1.jpg",
+                        Playback:    "",
+                },
+                Duration: 76,
+        }
+}</span>
+
+func (f *FilmsDB) GetFilm(id int) (*content.Film, error) <span class="cov8" title="1">{
+        f.dbMutex.Lock()
+        defer f.dbMutex.Unlock()
+        if filmObj, ok := f.DB[id]; ok </span><span class="cov8" title="1">{
+                return &amp;filmObj, nil
+        }</span>
+        <span class="cov8" title="1">return nil, exc.New(exc.Database, exc.NotFound, "фильм с таким id не найден")</span>
+}
+
+// GetFilmsByGenre возвращает фильмы определенного жанра
+func (f *FilmsDB) GetFilmsByGenre(genreId int) ([]content.Film, error) <span class="cov8" title="1">{
+        f.dbMutex.Lock()
+        defer f.dbMutex.Unlock()
+
+        var films []content.Film
+        for _, film := range f.DB </span><span class="cov8" title="1">{
+                for _, genreObj := range film.Content.Genres </span><span class="cov8" title="1">{
+                        if genreObj.Id == genreId </span><span class="cov8" title="1">{
+                                films = append(films, film)
+                                break</span>
+                        }
+                }
+        }
+        <span class="cov8" title="1">if films == nil </span><span class="cov8" title="1">{
+                return nil, exc.New(exc.Database, exc.NotFound, "Фильмы не найдены")
+        }</span>
+        <span class="cov8" title="1">return films, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package session
+
+import (
+        "github.com/google/uuid"
+        "sync"
+)
+
+type sessionsDB struct {
+        sync.RWMutex
+        Sessions map[string]int
+}
+
+func (SDB *sessionsDB) NewSession(id int) string <span class="cov8" title="1">{
+        sessionId := uuid.New().String()
+        SDB.Lock()
+        SDB.Sessions[sessionId] = id
+        SDB.Unlock()
+        return sessionId
+}</span>
+
+func (SDB *sessionsDB) CheckSession(session string) (int, bool) <span class="cov8" title="1">{
+        SDB.Lock()
+        defer SDB.Unlock()
+        if s, ok := SDB.Sessions[session]; ok </span><span class="cov8" title="1">{
+                return s, true
+        }</span>
+        <span class="cov8" title="1">return -1, false</span>
+}
+
+func (SDB *sessionsDB) DeleteSession(session string) bool <span class="cov8" title="1">{
+        SDB.Lock()
+        defer SDB.Unlock()
+        if _, ok := SDB.Sessions[session]; ok </span><span class="cov8" title="1">{
+                delete(SDB.Sessions, session)
+                return true
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+
+var SessionsDB = sessionsDB{Sessions: make(map[string]int)}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package user
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/content"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/person"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/user"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "sync"
+        "sync/atomic"
+        "time"
+)
+
+type UsersDB struct {
+        DB          map[int]user.User
+        dbMutex     sync.RWMutex
+        usersLastId int64
+}
+
+var UsersDatabase = &amp;UsersDB{
+        DB: make(map[int]user.User),
+}
+
+// InitDB Инициализирует небольшую таблицу пользователей
+func (u *UsersDB) InitDB() <span class="cov8" title="1">{
+        u.dbMutex.Lock()
+        defer u.dbMutex.Unlock()
+
+        atomic.AddInt64(&amp;u.usersLastId, 10)
+        u.DB = make(map[int]user.User)
+
+        // Заполнение базы данных DB
+        u.DB[1] = user.User{
+                Id:               1,
+                Name:             "Egor",
+                Email:            "egor@example.com",
+                PasswordHash:     "hashed_password1",
+                BirthDate:        time.Now(),
+                SavedFilms:       []content.Film{},
+                SavedSeries:      []content.Series{},
+                SavedPersons:     []person.Person{},
+                Friends:          []user.User{},
+                ExpectedFilms:    []content.Film{},
+                RegistrationDate: time.Now(),
+        }
+        u.DB[2] = user.User{
+                Id:               2,
+                Name:             "Sasha",
+                Email:            "sasha@example.com",
+                PasswordHash:     "hashed_password2",
+                BirthDate:        time.Now(),
+                SavedFilms:       []content.Film{},
+                SavedSeries:      []content.Series{},
+                SavedPersons:     []person.Person{},
+                Friends:          []user.User{},
+                ExpectedFilms:    []content.Film{},
+                RegistrationDate: time.Now(),
+        }
+
+        u.DB[3] = user.User{
+                Id:               3,
+                Name:             "Kristina",
+                Email:            "kristina@example.com",
+                PasswordHash:     "hashed_password3",
+                BirthDate:        time.Now(),
+                SavedFilms:       []content.Film{},
+                SavedSeries:      []content.Series{},
+                SavedPersons:     []person.Person{},
+                Friends:          []user.User{},
+                ExpectedFilms:    []content.Film{},
+                RegistrationDate: time.Now(),
+        }
+}</span>
+
+func (u *UsersDB) HasUser(user user.User) bool <span class="cov8" title="1">{
+        for _, c := range u.DB </span><span class="cov8" title="1">{
+                if user.Email == c.Email </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (u *UsersDB) AddUser(userObj user.User) (*user.User, error) <span class="cov8" title="1">{
+        u.dbMutex.Lock()
+        defer u.dbMutex.Unlock()
+        if u.HasUser(userObj) </span><span class="cov8" title="1">{
+                return nil, exc.New(exc.Database, exc.AlreadyExists, "пользователь с таким email уже существует")
+        }</span>
+        <span class="cov8" title="1">atomic.AddInt64(&amp;u.usersLastId, u.usersLastId+1)
+        userObj.Id = int(u.usersLastId)
+        u.DB[userObj.Id] = userObj
+        return &amp;userObj, nil</span>
+}
+
+func (u *UsersDB) GetUserByEmail(email string) (*user.User, error) <span class="cov8" title="1">{
+        u.dbMutex.Lock()
+        defer u.dbMutex.Unlock()
+
+        for _, us := range u.DB </span><span class="cov8" title="1">{
+                if us.Email == email </span><span class="cov8" title="1">{
+                        return &amp;us, nil
+                }</span>
+        }
+        <span class="cov8" title="1">return nil, exc.New(exc.Database, exc.NotFound, "пользователь с таким email не найден")</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package user
+
+import (
+        "crypto/sha256"
+        "encoding/hex"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/content"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/person"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "strings"
+        "time"
+        "unicode"
+        "unicode/utf8"
+)
+
+type User struct {
+        Id               int              `json:"Id"`                // Уникальный идентификатор
+        Name             string           `json:"Name"`              // Имя пользователя
+        Email            string           `json:"Email"`             // Электронная почта
+        PasswordHash     string           `json:"password_hash"`     // Хэш пароля пользователя
+        BirthDate        time.Time        `json:"birth_date"`        // День рождения
+        SavedFilms       []content.Film   `json:"saved_films"`       // Сохраненные фильмы
+        SavedSeries      []content.Series `json:"saved_series"`      // Сохраненные сериалы
+        SavedPersons     []person.Person  `json:"saved_persons"`     // Сохраненные персоны
+        Friends          []User           `json:"Friends"`           // Друзья
+        ExpectedFilms    []content.Film   `json:"expected_films"`    // Ожидаемые фильмы
+        RegistrationDate time.Time        `json:"registration_date"` // Дата регистрации пользователя
+}
+
+func (u *User) ValidatePassword(password string) error <span class="cov8" title="1">{
+        if len(password) &lt; 8 </span><span class="cov8" title="1">{
+                return exc.New(exc.Server, exc.BadRequest, "пароль должен содержать не менее 8 символов")
+        }</span>
+        <span class="cov8" title="1">if len(password) &gt; 32 </span><span class="cov8" title="1">{
+                return exc.New(exc.Server, exc.BadRequest, "пароль должен содержать не более 32 символов")
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// ValidateEmail проверяет валидность Email.
+// Используется приближенная (т.е. без учёта исключительных случаев, которые почтовые сервисы очевидно не поддерживают)
+// проверка на соответствие стандарту https://www.ietf.org/rfc/rfc0822.txt?number=822.
+// Многие почтовые сервисы используют свои правила и потому единственный 100% способ провалидировать почту - это
+// отправка письма на ящик. Данный метод проводит лишь первичную проверку, а потому адрес нельзя считать достоверным.
+// Проверяются следующие факторы:
+// 0) Адрес содержит не более 256 символов;
+// 1) Адрес содержит @, который разбивает адрес на имя и хост;
+// 2) Хост содержит хотя бы одну точку, при этом до и после точки должна находиться подстрока, состоящая только из
+// буквенных и циферных символов;
+// 3) Имя содержит хотя бы один буквенный или циферный символ.
+func (u *User) ValidateEmail(email string) error <span class="cov8" title="1">{
+        invalidEmail := exc.New(exc.Service, exc.BadRequest, "невалидная почта")
+        if utf8.RuneCountInString(email) &gt; 256 || strings.Count(email, "@") != 1 </span><span class="cov8" title="1">{
+                return invalidEmail
+        }</span>
+        <span class="cov8" title="1">parts := strings.Split(email, "@")
+        name := parts[0]
+        host := parts[1]
+
+        // regexp не позволяет сделать проверку на наличие буквы из любого алфавита, поэтому лучше обойтись без регулярок
+        flag := false
+        for _, r := range name </span><span class="cov8" title="1">{
+                if unicode.IsLetter(r) || unicode.IsDigit(r) </span><span class="cov8" title="1">{
+                        flag = true
+                        break</span>
+                }
+        }
+        <span class="cov8" title="1">if !flag </span><span class="cov8" title="1">{
+                return invalidEmail
+        }</span>
+        // ----------------
+        <span class="cov8" title="1">if !strings.Contains(host, ".") </span><span class="cov8" title="1">{
+                return invalidEmail
+        }</span>
+        <span class="cov8" title="1">for _, part := range strings.Split(host, ".") </span><span class="cov8" title="1">{
+                if part == "" </span><span class="cov8" title="1">{
+                        return invalidEmail
+                }</span>
+                <span class="cov8" title="1">for _, r := range part </span><span class="cov8" title="1">{
+                        if !unicode.IsLetter(r) &amp;&amp; !unicode.IsDigit(r) </span><span class="cov8" title="1">{
+                                return invalidEmail
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func HashPassword(password string) string <span class="cov8" title="1">{
+        hash := sha256.Sum256([]byte(password))
+        return hex.EncodeToString(hash[:])
+}</span>
+
+// CheckPassword сравнивает пароль с хешем и возвращает true, если они совпадают.
+func (u *User) CheckPassword(password string) bool <span class="cov8" title="1">{
+        hash := HashPassword(password)
+        return hash == u.PasswordHash
+}</span>
+
+func NewUserEmpty() *User <span class="cov8" title="1">{
+        return new(User)
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package auth
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/session"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+)
+
+func IsAuth(cookie string) (int, error) <span class="cov8" title="1">{
+        if userId, ok := session.SessionsDB.CheckSession(cookie); ok </span><span class="cov8" title="1">{
+                return userId, nil
+        }</span>
+        <span class="cov8" title="1">return -1, exc.New(exc.Service, exc.Forbidden, "не авторизован")</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package auth
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/session"
+        userDB "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/user"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+)
+
+type LoginData struct {
+        Login    string `json:"login" example:"email@email.com" format:"string"`
+        Password string `json:"password" example:"SecretPassword1!" format:"string"`
+}
+
+func Login(loginData LoginData) (string, error) <span class="cov8" title="1">{
+        us, err := userDB.UsersDatabase.GetUserByEmail(loginData.Login)
+        if err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span>
+        <span class="cov8" title="1">if us.CheckPassword(loginData.Password) </span><span class="cov8" title="1">{
+                return session.SessionsDB.NewSession(us.Id), nil
+        }</span>
+        <span class="cov8" title="1">return "", exc.New(exc.Service, exc.Forbidden, "неверный пароль")</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package auth
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/session"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+)
+
+func Logout(cookie string) error <span class="cov8" title="1">{
+        if ok := session.SessionsDB.DeleteSession(cookie); ok </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">return exc.New(exc.Service, exc.Untyped, "сессия недействительна")</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package auth
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/session"
+        userDB "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/user"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/models/user"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+)
+
+type RegisterData struct {
+        Email    string `json:"email" example:"email@email.com" format:"string"`
+        Password string `json:"password" example:"SecretPassword1!" format:"string"`
+}
+
+// Register создаёт пользователя в системе и сразу же возвращает сессию
+func Register(registerData RegisterData) (string, error) <span class="cov8" title="1">{
+        us := user.NewUserEmpty()
+        if err := us.ValidateEmail(registerData.Email); err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span>
+        <span class="cov8" title="1">if err := us.ValidatePassword(registerData.Password); err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span>
+        <span class="cov8" title="1">if hash := user.HashPassword(registerData.Password); hash == "" </span><span class="cov0" title="0">{
+                return "", exc.New(exc.Service, exc.Internal, "произошла непредвиденная ошибка", "не удалось получить хэш пароля")
+        }</span> else<span class="cov8" title="1"> {
+                us.Email = registerData.Email
+                us.PasswordHash = hash
+        }</span>
+        <span class="cov8" title="1">if us, err := userDB.UsersDatabase.AddUser(*us); err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span> else<span class="cov8" title="1"> {
+                return session.SessionsDB.NewSession(us.Id), nil
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package collections
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/content"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+)
+
+type CompilationData struct {
+        Genre              string `json:"genre" example:"action"`
+        ContentIdentifiers []int  `json:"ids" example:"1,2,3"`
+}
+
+func GetCompilation(genre string) (*CompilationData, error) <span class="cov8" title="1">{
+        var genreId int
+        switch genre </span>{
+        case "drama":<span class="cov8" title="1">
+                genreId = 1</span>
+        case "action":<span class="cov8" title="1">
+                genreId = 2</span>
+        case "comedian":<span class="cov8" title="1">
+                genreId = 3</span>
+        default:<span class="cov8" title="1">
+                return nil, exc.New(exc.Service, exc.NotFound, "такого жанра не существует")</span>
+        }
+        <span class="cov8" title="1">if films, err := content.FilmsDatabase.GetFilmsByGenre(genreId); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span> else<span class="cov8" title="1"> {
+                var filmsIds []int
+                for _, film := range films </span><span class="cov8" title="1">{
+                        filmsIds = append(filmsIds, film.Id)
+                }</span>
+                <span class="cov8" title="1">return &amp;CompilationData{
+                        Genre:              genre,
+                        ContentIdentifiers: filmsIds,
+                }, nil</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package collections
+
+type GenresData struct {
+        Genres []string `json:"genres" example:"action,drama,comedian"`
+}
+
+func GetGenres() (GenresData, error) <span class="cov8" title="1">{
+
+        return GenresData{
+                Genres: []string{"action", "drama", "comedian"},
+        }, nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package content
+
+import (
+        "fmt"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/db/content"
+)
+
+type PreviewInfoData struct {
+        Title         string   `json:"title" example:"Бэтмен"`
+        OriginalTitle string   `json:"original_title" example:"Batman"`
+        ReleaseYear   int      `json:"release_year" example:"2020"`
+        Country       string   `json:"country" example:"Россия"`
+        Genre         string   `json:"genre" example:"Боевик"`
+        Director      string   `json:"director" example:"Тарантино"`
+        Actors        []string `json:"actors" example:"Том Хэнкс,Сергей Бодров"`
+        Poster        string   `json:"poster" example:"/static/poster.jpg"`
+        Rating        float64  `json:"rating" example:"9.1"`
+        Duration      int      `json:"duration" example:"134"`
+}
+
+func GetContentPreviewInfo(contentId int) (*PreviewInfoData, error) <span class="cov8" title="1">{
+        film, err := content.FilmsDatabase.GetFilm(contentId)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">return &amp;PreviewInfoData{
+                Title:         film.Title,
+                OriginalTitle: film.OriginalTitle,
+                ReleaseYear:   film.Release.Year(),
+                Country:       film.Country[0].Name,
+                Genre:         film.Genres[0].Name,
+                Director:      fmt.Sprintf("%s %s", film.Directors[0].FirstName, film.Directors[0].LastName),
+                Actors: []string{
+                        fmt.Sprintf("%s %s", film.Actors[0].FirstName, film.Actors[0].LastName),
+                        fmt.Sprintf("%s %s", film.Actors[1].FirstName, film.Actors[1].LastName),
+                },
+                Poster:   film.Poster,
+                Rating:   film.Rating,
+                Duration: film.Duration,
+        }, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package httputil
+
+import (
+        "encoding/json"
+        "errors"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "net/http"
+)
+
+func NewError(w http.ResponseWriter, status int, err error) <span class="cov8" title="1">{
+        httpError := HTTPError{
+                Code: status,
+        }
+        var e exc.Error
+        if errors.As(err, &amp;e) </span><span class="cov8" title="1">{
+                httpError.Message = e.ClientMsg.Error()
+        }</span> else<span class="cov8" title="1"> {
+                httpError.Message = err.Error()
+        }</span>
+
+        <span class="cov8" title="1">if result, e := json.Marshal(httpError); e != nil </span><span class="cov0" title="0">{
+                http.Error(w, "Произошла непредвиденная ошибка", http.StatusInternalServerError)
+        }</span> else<span class="cov8" title="1"> {
+                http.Error(w, string(result), status)
+                w.Header().Set("Content-Type", "application/json; charset=utf-8")
+        }</span>
+}
+
+type HTTPError struct {
+        Code    int    `json:"code" example:"400"`
+        Message string `json:"message" example:"status bad request"`
+}
+
+var BadJSON = exc.New(exc.Transport, exc.Unprocessable, "", "невалидный JSON")
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package httputil
+
+import (
+        "encoding/json"
+        "fmt"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "net/http"
+)
+
+func WriteJSON(w http.ResponseWriter, response any) <span class="cov0" title="0">{
+        jsonData, err := json.Marshal(response)
+        if err != nil </span><span class="cov0" title="0">{
+                NewError(
+                        w,
+                        http.StatusInternalServerError,
+                        exc.New(
+                                exc.Transport,
+                                exc.Internal,
+                                "произошла непредвиденная ошибка",
+                                fmt.Sprintf("не удалось преобразовать в json: %v", response),
+                        ),
+                )
+        }</span>
+        <span class="cov0" title="0">w.Header().Set("Content-Type", "application/json; charset=utf-8")
+        _, err = w.Write(jsonData)
+        if err != nil </span><span class="cov0" title="0">{
+                NewError(
+                        w,
+                        http.StatusInternalServerError,
+                        exc.New(
+                                exc.Transport,
+                                exc.Internal,
+                                "произошла непредвиденная ошибка",
+                                fmt.Sprintf("не удалось записать преобразованный json в ответ: %v", response),
+                        ),
+                )
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package middlewares
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "net/http"
+)
+
+type CORSConfig struct {
+        AllowedOrigin string
+}
+
+func (corsConfig *CORSConfig) SetAllowedOriginsFromConfig(params config.InitParams) <span class="cov8" title="1">{
+        corsConfig.AllowedOrigin = params.CORS
+}</span>
+
+func (corsConfig *CORSConfig) SetCORS(next http.Handler) http.Handler <span class="cov8" title="1">{
+        return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                w.Header().Set("Access-Control-Max-Age", "86400")
+                w.Header().Set("Access-Control-Allow-Origin", corsConfig.AllowedOrigin)
+                w.Header().Set("Access-Control-Allow-Credentials", "true")
+                w.Header().Set("Access-Control-Allow-Headers", "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, Cookie")
+                w.Header().Set("Vary", "Origin")
+                if r.Method == http.MethodOptions </span><span class="cov8" title="1">{
+                        return
+                }</span>
+                <span class="cov8" title="1">next.ServeHTTP(w, r)</span>
+        })
+}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package rest
+
+import (
+        "context"
+        _ "github.com/go-park-mail-ru/2024_1_Cyberkotletki/docs"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/middlewares"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/auth"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/collections"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/content"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/playground"
+        "github.com/gorilla/mux"
+        httpSwagger "github.com/swaggo/http-swagger/v2"
+        "net/http"
+)
+
+type RouteRegister func(router *mux.Router, params config.InitParams)
+
+// Routes это map с парами path - функция для регистрации путей
+type Routes map[string]RouteRegister
+
+var routes = Routes{
+        "/auth":        auth.RegisterRoutes,
+        "/collections": collections.RegisterRoutes,
+        "/content":     content.RegisterRoutes,
+        "/playground":  playground.RegisterRoutes,
+}
+
+func RegisterRoutes(router *mux.Router, params config.InitParams) <span class="cov0" title="0">{
+        // CORS
+        allowedOrigin := new(middlewares.CORSConfig)
+        allowedOrigin.SetAllowedOriginsFromConfig(params)
+        router.Use(allowedOrigin.SetCORS)
+
+        // Проброс параметров
+        router.Use(
+                func(next http.Handler) http.Handler </span><span class="cov0" title="0">{
+                        return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span><span class="cov0" title="0">{
+                                next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), "params", params)))
+                        }</span>)
+                },
+        )
+
+        // Статика
+        <span class="cov0" title="0">fs := http.FileServer(http.Dir(params.StaticFolder))
+        router.PathPrefix("/static/").Handler(http.StripPrefix("/static/", fs))
+
+        // Ручки
+        for path, registerRoute := range routes </span><span class="cov0" title="0">{
+                registerRoute(router.PathPrefix(path).Subrouter(), params)
+        }</span>
+
+        // Swagger
+        <span class="cov0" title="0">router.PathPrefix("/").HandlerFunc(httpSwagger.WrapHandler)</span>
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package auth
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/auth/routes"
+        "github.com/gorilla/mux"
+)
+
+func RegisterRoutes(router *mux.Router, params config.InitParams) <span class="cov0" title="0">{
+        router.HandleFunc("/login", routes.Login)
+        router.HandleFunc("/register", routes.Register)
+        router.HandleFunc("/isAuth", routes.IsAuth)
+        router.HandleFunc("/logout", routes.Logout)
+}</span>
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package routes
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "net/http"
+)
+
+// IsAuth
+// @Tags Auth
+// @Description Проверяет, авторизован ли пользователь
+// @Param         Cookie header string  true "session"     default(session=xxx)
+// @Success     200
+// @Failure                403        {object}        httputil.HTTPError        "Не авторизован"
+// @Failure                500        {object}        httputil.HTTPError        "Внутренняя ошибка сервера"
+// @Router /auth/isAuth [get]
+func IsAuth(w http.ResponseWriter, r *http.Request) <span class="cov8" title="1">{
+        session, err := r.Cookie("session")
+        if err != nil </span><span class="cov8" title="1">{
+                httputil.NewError(w, http.StatusForbidden, exc.New(exc.Service, exc.Forbidden, "не авторизован"))
+                return
+        }</span>
+        <span class="cov8" title="1">if _, err := auth.IsAuth(session.Value); err != nil </span><span class="cov8" title="1">{
+                httputil.NewError(w, http.StatusForbidden, err)
+                return
+        }</span>
+        <span class="cov8" title="1">w.WriteHeader(http.StatusOK)</span>
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package routes
+
+import (
+        "encoding/json"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "net/http"
+        "time"
+)
+
+// Login
+// @Tags Auth
+// @Description Авторизация пользователя. При успешной авторизации отправляет куки с сессией. Если пользователь уже авторизован, то прежний cookies с сессией перезаписывается
+// @Accept json
+// @Header         200                {string}        Set-Cookie                "возвращает cookies с полученной сессией"
+// @Param         loginData        body        auth.LoginData        true        "Данные для входа"
+// @Success     200
+// @Failure                400        {object}        httputil.HTTPError
+// @Failure                404        {object}        httputil.HTTPError
+// @Failure                500        {object}        httputil.HTTPError
+// @Router /auth/login [post]
+func Login(w http.ResponseWriter, r *http.Request) <span class="cov0" title="0">{
+        decoder := json.NewDecoder(r.Body)
+        loginData := new(auth.LoginData)
+        if err := decoder.Decode(loginData); err != nil </span><span class="cov0" title="0">{
+                httputil.NewError(w, http.StatusBadRequest, httputil.BadJSON)
+                return
+        }</span>
+        <span class="cov0" title="0">key, err := auth.Login(*loginData)
+        if err != nil </span><span class="cov0" title="0">{
+                // forbidden (неверный пароль) тоже будет восприниматься как not found (пользователь не найден)
+                if exc.Is(err, exc.NotFoundErr) || exc.Is(err, exc.ForbiddenErr) </span><span class="cov0" title="0">{
+                        httputil.NewError(w, http.StatusBadRequest, err)
+                }</span> else<span class="cov0" title="0"> {
+                        httputil.NewError(w, http.StatusInternalServerError, err)
+                }</span>
+                <span class="cov0" title="0">return</span>
+        }
+        <span class="cov0" title="0">cookie := http.Cookie{
+                Name:     "session",
+                Value:    key,
+                Expires:  time.Now().Add(r.Context().Value("params").(config.InitParams).SessionAliveTime),
+                HttpOnly: true,
+                Secure:   r.Context().Value("params").(config.InitParams).CookiesSecure,
+                Path:     "/",
+        }
+        http.SetCookie(w, &amp;cookie)</span>
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package routes
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth"
+        "net/http"
+        "time"
+)
+
+// Logout
+// @Tags Auth
+// @Description Удаляет сессию
+// @Param         Cookie header string  true "session"     default(session=xxx)
+// @Success     200
+// @Router /auth/logout [post]
+func Logout(w http.ResponseWriter, r *http.Request) <span class="cov8" title="1">{
+        cookie, err := r.Cookie("session")
+        if err != nil </span><span class="cov8" title="1">{
+                // сессия в куках не найдена, значит пользователь уже вышел
+                w.WriteHeader(http.StatusOK)
+                return
+        }</span>
+        // если сессии не было в базе сессий, то это не имеет значения - пользователь в любом случае вышел
+        <span class="cov0" title="0">_ = auth.Logout(cookie.Value)
+        http.SetCookie(w, &amp;http.Cookie{
+                Name:     "session",
+                Value:    "",
+                Expires:  time.Unix(0, 0),
+                HttpOnly: true,
+                Secure:   r.Context().Value("params").(config.InitParams).CookiesSecure,
+                Path:     "/",
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package routes
+
+import (
+        "encoding/json"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/auth"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "net/http"
+        "time"
+)
+
+// Register
+// @Tags Auth
+// @Description Регистрация пользователя. Сразу же возвращает сессию в cookies
+// @Accept json
+// @Header         200                {string}        Set-Cookie                "возвращает cookies с полученной сессией"
+// @Param         registerData        body        auth.RegisterData        true        "Данные для регистрации"
+// @Success     200
+// @Failure                400        {object}        httputil.HTTPError
+// @Failure                404        {object}        httputil.HTTPError
+// @Failure                500        {object}        httputil.HTTPError
+// @Router /auth/register [post]
+func Register(w http.ResponseWriter, r *http.Request) <span class="cov8" title="1">{
+        decoder := json.NewDecoder(r.Body)
+        registerData := new(auth.RegisterData)
+        if err := decoder.Decode(registerData); err != nil </span><span class="cov0" title="0">{
+                httputil.NewError(w, http.StatusBadRequest, httputil.BadJSON)
+                return
+        }</span>
+        <span class="cov8" title="1">key, err := auth.Register(*registerData)
+        if err != nil </span><span class="cov8" title="1">{
+                if exc.Is(err, exc.ServerErr) </span><span class="cov0" title="0">{
+                        httputil.NewError(w, http.StatusInternalServerError, err)
+                }</span> else<span class="cov8" title="1"> {
+                        httputil.NewError(w, http.StatusBadRequest, err)
+                }</span>
+                <span class="cov8" title="1">return</span>
+        }
+        <span class="cov0" title="0">cookie := http.Cookie{
+                Name:     "session",
+                Value:    key,
+                Expires:  time.Now().Add(r.Context().Value("params").(config.InitParams).SessionAliveTime),
+                HttpOnly: true,
+                Secure:   r.Context().Value("params").(config.InitParams).CookiesSecure,
+                Path:     "/",
+        }
+        http.SetCookie(w, &amp;cookie)</span>
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package collections
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/collections/routes"
+        "github.com/gorilla/mux"
+)
+
+func RegisterRoutes(router *mux.Router, params config.InitParams) <span class="cov0" title="0">{
+        router.HandleFunc("/compilation/genre/{genre:[a-z]+}", routes.GetCompilation).Methods("GET")
+        router.HandleFunc("/genres", routes.GetGenres).Methods("GET")
+}</span>
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package routes
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/collections"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "github.com/gorilla/mux"
+        "net/http"
+)
+
+// GetCompilation
+// @Tags Collections
+// @Description Возвращает актуальные подборки фильмов по указанному жанру. Если передать cookies с сессией, то подборка будет персонализированной
+// @Accept json
+// @Param         Cookie header string  false "session"     default(session=xxx)
+// @Param        genre        path        string        true        "Название жанра"
+// @Success                200        {object}        collections.CompilationData        "Список с id фильмов указанного жанра"
+// @Success                400        {object}        httputil.HTTPError        "Требуется указать жанр"
+// @Success                404        {object}        httputil.HTTPError        "Такой жанр не найден"
+// @Failure                500        {object}        httputil.HTTPError        "Внутренняя ошибка сервера"
+// @Router /collections/compilation/genre/{genre} [get]
+func GetCompilation(w http.ResponseWriter, r *http.Request) <span class="cov0" title="0">{
+        genre, ok := mux.Vars(r)["genre"]
+        if !ok </span><span class="cov0" title="0">{
+                httputil.NewError(w, http.StatusBadRequest, exc.New(exc.Transport, exc.BadRequest, "требуется указать жанр"))
+                return
+        }</span>
+        <span class="cov0" title="0">compilation, err := collections.GetCompilation(genre)
+        if err != nil </span><span class="cov0" title="0">{
+                if exc.Is(err, exc.NotFoundErr) </span><span class="cov0" title="0">{
+                        httputil.NewError(w, http.StatusNotFound, err)
+                }</span> else<span class="cov0" title="0"> {
+                        httputil.NewError(w, http.StatusInternalServerError, err)
+                }</span>
+                <span class="cov0" title="0">return</span>
+        }
+        <span class="cov0" title="0">httputil.WriteJSON(w, *compilation)</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package routes
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/collections"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil"
+        "net/http"
+)
+
+// GetGenres
+// @Tags Collections
+// @Description Возвращает список всех доступных жанров фильмов и сериалов
+// @Success                200        {object}        collections.GenresData        "Список с id фильмов указанного жанра"
+// @Failure                500        {object}        httputil.HTTPError        "Внутренняя ошибка сервера"
+// @Router /collections/genres [get]
+func GetGenres(w http.ResponseWriter, r *http.Request) <span class="cov0" title="0">{
+        genres, err := collections.GetGenres()
+        if err != nil </span><span class="cov0" title="0">{
+                httputil.NewError(w, http.StatusInternalServerError, err)
+                return
+        }</span>
+        <span class="cov0" title="0">httputil.WriteJSON(w, genres)</span>
+}
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package content
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/content/routes"
+        "github.com/gorilla/mux"
+)
+
+func RegisterRoutes(router *mux.Router, params config.InitParams) <span class="cov0" title="0">{
+        router.HandleFunc("/contentPreview", routes.GetContentPreview).Methods("GET")
+}</span>
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package routes
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/services/content"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil"
+        exc "github.com/go-park-mail-ru/2024_1_Cyberkotletki/pkg/exceptions"
+        "net/http"
+        "strconv"
+)
+
+// GetContentPreview
+// @Tags Content
+// @Description Возвращает краткую информацию о фильме или сериале
+// @Param        id        query        int true        "ID искомого контента. Контентом может быть как фильм, так и сериал"
+// @Success                200        {object}        content.PreviewInfoData        "Список с id фильмов указанного жанра"
+// @Failure                400        {object}        httputil.HTTPError        "Требуется указать валидный id контента"
+// @Failure                404        {object}        httputil.HTTPError        "Контент с таким id не найден"
+// @Failure                500        {object}        httputil.HTTPError        "Внутренняя ошибка сервера"
+// @Router /content/contentPreview [get]
+func GetContentPreview(w http.ResponseWriter, r *http.Request) <span class="cov0" title="0">{
+        id, err := strconv.ParseInt(r.URL.Query().Get("id"), 10, 32)
+        if err != nil </span><span class="cov0" title="0">{
+                httputil.NewError(w, http.StatusBadRequest, exc.New(exc.Transport, exc.BadRequest, "требуется указать валидный id контента"))
+                return
+        }</span>
+        <span class="cov0" title="0">contentPreview, err := content.GetContentPreviewInfo(int(id))
+        if err != nil </span><span class="cov0" title="0">{
+                if exc.Is(err, exc.NotFoundErr) </span><span class="cov0" title="0">{
+                        httputil.NewError(w, http.StatusNotFound, err)
+                }</span> else<span class="cov0" title="0"> {
+                        httputil.NewError(w, http.StatusInternalServerError, err)
+                }</span>
+                <span class="cov0" title="0">return</span>
+        }
+        <span class="cov0" title="0">httputil.WriteJSON(w, *contentPreview)</span>
+}
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package playground
+
+import (
+        _ "github.com/go-park-mail-ru/2024_1_Cyberkotletki/docs"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/config"
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/routes/playground/routes"
+        "github.com/gorilla/mux"
+)
+
+func RegisterRoutes(router *mux.Router, params config.InitParams) <span class="cov0" title="0">{
+        router.HandleFunc("/ping", routes.Ping).Methods("GET")
+}</span>
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package routes
+
+import (
+        "github.com/go-park-mail-ru/2024_1_Cyberkotletki/internal/transport/rest/httputil"
+        "net/http"
+)
+
+// Ping
+// @Tags Playground
+// @Description Проверка соединения через классический ping pong
+// @Success 200 {string} string "Pong"
+// @Router /playground/ping [get]
+func Ping(w http.ResponseWriter, r *http.Request) <span class="cov0" title="0">{
+        if _, err := w.Write([]byte("pong")); err != nil </span><span class="cov0" title="0">{
+                httputil.NewError(w, http.StatusInternalServerError, err)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">package exceptions
+
+import (
+        "errors"
+        "fmt"
+        "time"
+)
+
+type Layer string
+type Type string
+
+const (
+        Server    Layer = "Server"    // Сторонняя ошибка на сервере (пятисотка любого рода)
+        Database  Layer = "Database"  // Ошибка уровня баз данных
+        Service   Layer = "Service"   // Ошибка на уровне бизнес-логики
+        Transport Layer = "Transport" // Ошибка транспортного уровня
+
+        Unprocessable Type = "Unprocessable"  // Невозможно обработать полученные данные
+        BadRequest    Type = "Bad Request"    // Полученные данные содержат ошибку
+        Untyped       Type = "Untyped"        // Нетипизированная ошибка
+        NotFound      Type = "Not Found"      // Не найдено
+        Forbidden     Type = "Forbidden"      // Нет доступа
+        AlreadyExists Type = "Already Exists" // Уже существует
+        Internal      Type = "Internal"       // Внутренняя ошибка
+)
+
+var (
+        ServerErr    = errors.New("ошибка сервера")
+        DatabaseErr  = errors.New("ошибка слоя БД")
+        ServiceErr   = errors.New("ошибка бизнес-слоя")
+        TransportErr = errors.New("ошибка транспортного слоя")
+
+        UnprocessableErr = errors.New("невозможно обработать данные")
+        BadRequestErr    = errors.New("некорректные данные")
+        UntypedErr       = errors.New("неожиданная ошибка")
+        NotFoundErr      = errors.New("не найдено")
+        ForbiddenErr     = errors.New("нет доступа")
+        AlreadyExistsErr = errors.New("уже существует")
+        InternalErr      = errors.New("внутренняя ошибка")
+)
+
+var layerMap = map[Layer]error{
+        Server:    ServerErr,
+        Database:  DatabaseErr,
+        Service:   ServiceErr,
+        Transport: TransportErr,
+}
+var typeMap = map[Type]error{
+        Unprocessable: UnprocessableErr,
+        BadRequest:    BadRequestErr,
+        Untyped:       UntypedErr,
+        NotFound:      NotFoundErr,
+        Forbidden:     ForbiddenErr,
+        AlreadyExists: AlreadyExistsErr,
+        Internal:      InternalErr,
+}
+
+type IError interface {
+        error
+        New()
+}
+
+type Error struct {
+        When      time.Time
+        Where     error
+        Type      error
+        What      error
+        ClientMsg error
+}
+
+func (e Error) Error() string <span class="cov8" title="1">{
+        return fmt.Sprintf("[%v] %v: %v: %v: %v", e.When, e.Where, e.Type, e.What, e.ClientMsg)
+}</span>
+
+// New создаёт новую ошибку
+// l - слой, на котором произошла ошибка
+// t - тип ошибки
+// m - сообщение ошибки для внутренних нужд
+func New(l Layer, t Type, messages ...string) error <span class="cov8" title="1">{
+        switch len(messages) </span>{
+        case 0:<span class="cov8" title="1">
+                return Error{time.Now(), layerMap[l], typeMap[t], errors.New(""), errors.New("")}</span>
+        case 1:<span class="cov8" title="1">
+                return Error{time.Now(), layerMap[l], typeMap[t], errors.New(""), errors.New(messages[0])}</span>
+        default:<span class="cov8" title="1">
+                return Error{time.Now(), layerMap[l], typeMap[t], errors.New(messages[1]), errors.New(messages[0])}</span>
+        }
+}
+
+func Is(err1, err2 error) bool <span class="cov8" title="1">{
+        var e Error
+        if errors.As(err1, &amp;e) </span><span class="cov8" title="1">{
+                return errors.Is(err2, e.Type)
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
